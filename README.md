@@ -12,7 +12,7 @@ Plain HTML, CSS and JavaScript with no build step.
 - `index.html`: the page.
 - `assets/js/platform.js`: device detection and the "wrong download" checks (pure functions).
 - `assets/js/site.js`: wires detection, the latest release and the warning dialog into the page.
-- `tests/platform.test.mjs`: detection tests over real browser user agents. Run with `node --test tests/`.
+- `tests/platform.test.mjs`: detection tests over real browser user agents. Run with `node --test tests/*.test.mjs`.
 
 The page reads the latest release from the GitHub API to show the version and file sizes, and disables a download that the release does not contain.
 Download links use fixed asset names (`ClassTrack-macOS-AppleSilicon.dmg`, `ClassTrack-macOS-Intel.dmg`, `ClassTrack-Windows-x64-setup.exe`), so publishing a new release updates the site without editing it.
