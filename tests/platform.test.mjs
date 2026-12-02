@@ -1,4 +1,4 @@
-// Run with: node --test tests/
+// Run with: node --test tests/*.test.mjs
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { detect, mismatch, recommended } from "../assets/js/platform.js";
