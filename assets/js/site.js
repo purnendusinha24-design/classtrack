@@ -180,9 +180,11 @@ function personalize(device) {
       }
     } else {
       document.querySelector(`.pick[data-target="${best}"] .pick-badge`).hidden = false;
+      // On a phone the header button goes straight to entering the phone code.
       for (const cta of document.querySelectorAll("[data-hero-cta]")) {
-        cta.href = "#phones";
-        cta.textContent = cta.classList.contains("btn-small") ? "Get it" : `Set up on your ${device.os === "ios" ? (device.device === "tablet" ? "iPad" : "iPhone") : "phone"}`;
+        const small = cta.classList.contains("btn-small");
+        cta.href = small ? "connect/" : "#phones";
+        cta.textContent = small ? "Enter phone code" : `Set up on your ${device.os === "ios" ? (device.device === "tablet" ? "iPad" : "iPhone") : "phone"}`;
       }
     }
   }

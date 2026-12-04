@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Connect your phone - ClassTrack</title>
+    <meta name="description" content="Enter the phone code from the ClassTrack app on your computer to open ClassTrack on this phone." />
+    <meta name="theme-color" content="#0b3d2c" />
+    <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
+    <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" />
+    <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../assets/css/site.css" />
+    <script type="module" src="../assets/js/connect-page.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="brand" href="../" aria-label="ClassTrack home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M9 16.5l4.5 4.5L23 11.5" /></svg>
+          </span>
+          ClassTrack
+        </a>
+      </div>
+    </header>
+
+    <main class="connect">
+      <div class="connect-card">
+        <p class="eyebrow">Phones</p>
+        <h1>Connect your phone</h1>
+        <p class="connect-lead">
+          Type the phone code shown on the computer running ClassTrack. You find it under <b>Connect phones</b>.
+        </p>
+
+        <form id="connect-form" novalidate>
+          <label for="code" class="connect-label">Phone code</label>
+          <input
+            id="code"
+            name="code"
+            class="code-input"
+            type="text"
+            inputmode="text"
+            autocomplete="off"
+            autocapitalize="characters"
+            autocorrect="off"
+            spellcheck="false"
+            enterkeyhint="go"
+            maxlength="12"
+            placeholder="XXXX-XXXX"
+            aria-describedby="code-error"
+            required
+          />
+          <p id="code-error" class="connect-error" role="alert" hidden></p>
+          <button type="submit" class="btn btn-large connect-submit">Open ClassTrack</button>
+        </form>
+
+        <div id="opening" class="connect-opening" role="status" hidden>
+          <p>Opening ClassTrack at <b id="opening-address"></b>...</p>
+          <p>If nothing opens, check that this phone is on the same Wi-Fi as the computer, that the computer is on, and that the code is the one shown there now.</p>
+        </div>
+
+        <ul class="connect-notes">
+          <li>The phone must be on the same Wi-Fi as the computer.</li>
+          <li>Once ClassTrack opens, add it to your home screen so you do not need the code again. <a href="../#phones">How to add it</a></li>
+          <li>The code changes when the computer joins another network. If your home screen icon stops working, enter the new code here.</li>
+        </ul>
+      </div>
+    </main>
+  </body>
+</html>
