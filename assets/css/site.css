@@ -143,6 +143,7 @@ b { font-weight: 600; }
 .section { padding: 96px 0; }
 .section-tint { background: var(--bg-tint); border-block: 1px solid var(--border); }
 .section-lead { margin-top: 16px; color: var(--muted); font-size: 17px; max-width: 46em; }
+.section-actions { margin-top: 24px; }
 @media (max-width: 760px) { .section { padding: 64px 0; } }
 
 .steps { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
@@ -274,3 +275,31 @@ b { font-weight: 600; }
   .hero-actions .btn { flex: 1 1 100%; }
   .hero-note { border-radius: 12px; }
 }
+
+/* --------------------------------------------------------------- connect page */
+.connect { padding: 56px 16px 72px; background: radial-gradient(900px 400px at 50% -10%, var(--accent), transparent 70%); min-height: calc(100vh - 65px); }
+.connect-card { width: min(460px, 100%); margin-inline: auto; }
+.connect-card h1 { font-size: clamp(2rem, 7vw, 2.6rem); }
+.connect-lead { margin-top: 14px; color: var(--muted); font-size: 17px; }
+#connect-form { display: grid; gap: 10px; margin-top: 32px; }
+.connect-label { font-weight: 600; font-size: 15px; }
+.code-input {
+  width: 100%; min-height: 64px; padding: 0 16px; border-radius: 14px; border: 1px solid var(--border);
+  background: var(--card); color: var(--fg); text-align: center; text-transform: uppercase;
+  font: 600 30px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.12em;
+}
+.code-input::placeholder { color: var(--muted); opacity: 0.45; }
+.code-input:focus { outline: 2px solid var(--primary); outline-offset: 1px; border-color: transparent; }
+.code-input[aria-invalid="true"] { border-color: #c2410c; }
+.connect-error { color: #c2410c; font-size: 15px; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .connect-error { color: #fb923c; }
+  :root:not([data-theme="light"]) .code-input[aria-invalid="true"] { border-color: #fb923c; }
+}
+.connect-submit { width: 100%; margin-top: 6px; }
+.connect-opening { margin-top: 20px; padding: 16px 18px; border-radius: 14px; background: var(--accent); display: grid; gap: 8px; font-size: 15px; }
+.connect-opening p + p { color: var(--muted); }
+.connect-notes { margin: 32px 0 0; padding-left: 20px; display: grid; gap: 10px; color: var(--muted); font-size: 15px; }
+.connect-notes a { color: var(--primary); }
+.connect-opening[hidden], .connect-error[hidden] { display: none; }
+.code-input[aria-invalid="true"]:focus { outline-color: #c2410c; }
