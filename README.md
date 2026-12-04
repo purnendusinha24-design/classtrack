@@ -12,7 +12,8 @@ Plain HTML, CSS and JavaScript with no build step.
 - `index.html`: the page.
 - `assets/js/platform.js`: device detection and the "wrong download" checks (pure functions).
 - `assets/js/site.js`: wires detection, the latest release and the warning dialog into the page.
-- `connect/index.html`: where a phone types the 8-character phone code shown by the desktop app under **Connect phones**.
+- `connect/index.html`: where a phone types the 8-character phone code shown by ClassTrack 1.2.0 under **Connect phones**.
+  Later versions went back to a QR code, so nothing on the site links here; the page stays so that 1.2.0 installs keep working until they update.
 - `assets/js/connect.js`: turns the code back into the computer's local address (pure functions); `assets/js/connect-page.js` wires it into the page and opens `http://<ip>:<port>/`.
   The code is the address itself, so nothing is looked up online. The rules match the app's `backend/app/core/connect_code.py`.
 - `tests/platform.test.mjs`: detection tests over real browser user agents.
