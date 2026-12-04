@@ -2,13 +2,14 @@
 // address on the local network. Nothing is looked up online: the code is the address.
 // Same rules as the app (classtrack-app, backend/app/core/connect_code.py); keep both in step.
 //
-// 8 symbols of Crockford base32. Symbols 1-7 hold 35 bits XORed with MASK: a 2-bit network
+// 8 symbols of Crockford base32. Symbols 1-7 hold 35 bits XORed with a mask: a 2-bit network
 // (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16), the 24-bit host part, and a 9-bit port offset
 // from 8765. Symbol 8 is a Luhn mod 32 check symbol.
 
 export const ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
 const DEFAULT_PORT = 8765;
-const MASK = 0x4b7e2d19cn;
+const MASK_HIGH = 0x4;
+const MASK_LOW = 0xb7e2d19c;
 const NETWORKS = [
   { base: [10, 0, 0, 0], size: 2 ** 24 },
   { base: [172, 16, 0, 0], size: 2 ** 20 },
@@ -30,6 +31,12 @@ export function format(input) {
   return s.length > 4 ? `${s.slice(0, 4)}-${s.slice(4)}` : s;
 }
 
+/** Where the caret belongs in format(input) when it sat at index `caret` in input. */
+export function formattedCaret(input, caret) {
+  const before = format(String(input).slice(0, caret)).replace("-", "").length;
+  return Math.min(before > 4 ? before + 1 : before, format(input).length);
+}
+
 function check(symbols) {
   let total = 0;
   symbols
@@ -49,12 +56,13 @@ export function decode(input) {
   const symbols = [...s].map((c) => ALPHABET.indexOf(c));
   if (symbols.some((v) => v < 0)) return null;
   if (check(symbols.slice(0, 7)) !== symbols[7]) return null;
-  let value = 0n;
-  for (const v of symbols.slice(0, 7)) value = (value << 5n) | BigInt(v);
-  value ^= MASK;
-  const tag = Number(value >> 33n);
-  const host = Number((value >> 9n) & 0xffffffn);
-  const port = DEFAULT_PORT + Number(value & 0x1ffn);
+  const packed = symbols.slice(0, 7).reduce((acc, v) => acc * 32 + v, 0);
+  const high = Math.floor(packed / 2 ** 32) ^ MASK_HIGH;
+  const low = ((packed % 2 ** 32) ^ MASK_LOW) >>> 0;
+  const value = high * 2 ** 32 + low;
+  const tag = Math.floor(value / 2 ** 33);
+  const host = Math.floor(value / 2 ** 9) % 2 ** 24;
+  const port = DEFAULT_PORT + (value % 2 ** 9);
   const net = NETWORKS[tag];
   if (!net || host >= net.size) return null;
   const n = net.base.reduce((acc, octet) => acc * 256 + octet, 0) + host;

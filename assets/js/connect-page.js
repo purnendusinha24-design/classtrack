@@ -1,4 +1,4 @@
-import { decode, format } from "./connect.js";
+import { decode, format, formattedCaret } from "./connect.js";
 
 const form = document.getElementById("connect-form");
 const input = document.getElementById("code");
@@ -13,9 +13,10 @@ function showError(message) {
 }
 
 input.addEventListener("input", () => {
-  const caret = input.selectionStart === input.value.length;
-  input.value = format(input.value);
-  if (caret) input.setSelectionRange(input.value.length, input.value.length);
+  const typed = input.value;
+  const caret = formattedCaret(typed, input.selectionStart === null ? typed.length : input.selectionStart);
+  input.value = format(typed);
+  input.setSelectionRange(caret, caret);
   showError("");
   opening.hidden = true;
 });

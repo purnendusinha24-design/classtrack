@@ -17,6 +17,7 @@ Plain HTML, CSS and JavaScript with no build step.
   The code is the address itself, so nothing is looked up online. The rules match the app's `backend/app/core/connect_code.py`.
 - `tests/platform.test.mjs`: detection tests over real browser user agents.
 - `tests/connect.test.mjs`: decodes the same example codes as the app's tests and checks that typos are caught.
+- `tests/connect-caret.test.mjs`: checks the caret stays where the person is typing while the code is formatted.
 
 Run the tests with `node --test tests/*.test.mjs`.
 
