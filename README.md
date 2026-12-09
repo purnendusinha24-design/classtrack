@@ -1,4 +1,8 @@
-# ClassTrack downloads
+# ClassTrack downloads (moved)
+
+ClassTrack moved to https://shivermare-art.github.io/classtrack/ (repository: https://github.com/shivermare-art/classtrack).
+This repository's website only forwards visitors to the new address; its releases stay available for old links.
+
 
 The download website for ClassTrack, attendance and parent alerts for coaching institutes and home tutors: https://purnendusinha24-design.github.io/classtrack/
 
